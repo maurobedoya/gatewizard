@@ -13,8 +13,10 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import threading
 from dataclasses import dataclass
+from importlib import resources as importlib_resources
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple, Union
 
@@ -147,22 +149,59 @@ def _bundled_tip3p_path() -> Path:
 
 
 def _resolve_tip3p_template() -> Path:
+    """Locate the Amber TIP3P monomer PDB used as the Packmol water template.
+
+    Preference order:
+    1. Bundled ``gatewizard/resources/water/TIP3P.pdb`` (must ship in the wheel)
+    2. ``importlib.resources`` view of that same package data
+    3. AmberTools ``dat/leap/pdb/TIP3P.pdb`` under ``AMBERHOME`` / ``CONDA_PREFIX``
+    """
     bundled = _bundled_tip3p_path()
     if bundled.is_file():
         return bundled
+
+    try:
+        ref = importlib_resources.files("gatewizard").joinpath(
+            "resources", "water", "TIP3P.pdb"
+        )
+        with importlib_resources.as_file(ref) as path:
+            if path.is_file():
+                return Path(path)
+    except (ModuleNotFoundError, FileNotFoundError, TypeError, AttributeError, OSError):
+        pass
+
+    roots: List[Path] = []
     for env_var in ("AMBERHOME", "CONDA_PREFIX"):
         root = os.environ.get(env_var)
-        if not root:
+        if root:
+            roots.append(Path(root))
+    # GUI micromamba often leaves CONDA_PREFIX unset in the backend process.
+    roots.append(Path(sys.prefix))
+
+    amber_rels = (
+        "dat/leap/pdb/TIP3P.pdb",
+        "dat/leap/pdb/tip3p.pdb",
+        "share/amber/dat/leap/pdb/TIP3P.pdb",
+        "share/amber/dat/leap/pdb/tip3p.pdb",
+    )
+    seen: set[Path] = set()
+    for root in roots:
+        try:
+            key = root.resolve()
+        except OSError:
+            key = root
+        if key in seen:
             continue
-        for rel in (
-            "dat/leap/pdb/TIP3P.pdb",
-            "dat/leap/pdb/tip3p.pdb",
-        ):
-            candidate = Path(root) / rel
+        seen.add(key)
+        for rel in amber_rels:
+            candidate = root / rel
             if candidate.is_file():
                 return candidate
+
     raise PackmolHydrationError(
-        "TIP3P template not found. Expected bundled file or AmberTools dat/leap/pdb/TIP3P.pdb"
+        "TIP3P template not found. Expected bundled "
+        "gatewizard/resources/water/TIP3P.pdb (packaging must include it) "
+        "or AmberTools dat/leap/pdb/TIP3P.pdb"
     )
 
 

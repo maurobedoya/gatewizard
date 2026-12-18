@@ -24,6 +24,7 @@ from tests.example_runner import (
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from gatewizard.tools.packmol_hydration import (
+    _resolve_tip3p_template,
     build_hydrate_inp_text,
     check_packmol_available,
     detect_hydrogen_status,
@@ -198,6 +199,14 @@ class TestPackmolHydrationUnit:
         assert ox == pytest.approx(0.0)
         assert oy == pytest.approx(0.0)
         assert oz == pytest.approx(0.0)
+
+    def test_resolve_tip3p_template_finds_bundled_file(self):
+        """Installed wheels must ship resources/water/TIP3P.pdb (MANIFEST.in)."""
+        tip3p = _resolve_tip3p_template()
+        assert tip3p.is_file()
+        assert tip3p.name.upper() == "TIP3P.PDB"
+        body = tip3p.read_text(encoding="utf-8")
+        assert "OH2" in body
 
     def test_estimate_cavity_volume_returns_free_grid_points(self, mini_pdb):
         result = estimate_cavity_volume(

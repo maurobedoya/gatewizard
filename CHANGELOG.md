@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Packmol hydration TIP3P template:** `MANIFEST.in` no longer `global-exclude`s every `*.pdb`, which had stripped `gatewizard/resources/water/TIP3P.pdb` from PyPI wheels (including 1.0.57). Visualize → Hydrate then failed with `TIP3P template not found` even when the API version was current. The water template is packaged again; resolver also checks `importlib.resources` and `sys.prefix` AmberTools paths.
+
 ## [1.0.57] - 2026-10-30
 
 ### Added

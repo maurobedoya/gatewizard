@@ -3,13 +3,18 @@ include gatewizard/
 recursive-include gatewizard *.py
 recursive-include gatewizard/crystal_analysis *.cr *.yml *.lock *.md
 include gatewizard/run_crystal_with_system_libs.sh
+# Bundled water template for Packmol cavity hydration (Visualize → Hydrate).
+# Must ship in the wheel; do not let a blanket *.pdb exclude drop it.
+recursive-include gatewizard/resources *.pdb
 # Include equilibration templates/scripts (required for MD equilibration)
 recursive-include equilibration *.inp *.mdp *.py
 global-exclude *.pyc
 global-exclude __pycache__
 global-exclude *.log
 global-exclude .git*
-global-exclude *.pdb
+# Test/fixture PDBs stay out of the sdist; keep gatewizard/resources/*.pdb.
+global-exclude tests/**/*.pdb
+global-exclude docs/**/*.pdb
 global-exclude *.pka
 prune restraints
 prune docs
