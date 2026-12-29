@@ -8,7 +8,7 @@ The left **activity bar** switches pages:
 
 | Page | What it does |
 |------|----------------|
-| **Visualize** | 3D structures, trajectories, representations, sequence and short loops, structure checker, minimize, mutate / split / superimpose, figures and movies |
+| **Visualize** | 3D structures, trajectories, representations, styles, sequence and short loops, structure checker, minimize, mutate / split / superimpose, figures and movies. Structures can also be opened from the command line |
 | **Preparation** | PropKa pKa table, protonation, disulfide bonds, ACE/NME caps, short loops, alternate conformations, inline 3D |
 | **Builder** | packmol-memgen leaflets, salt, ligand force field and charges, tleap, job cards |
 | **Equilibration** | NAMD / GROMACS / OpenMM / Amber schemes, Generate, Watch / Pull, cluster |
@@ -23,7 +23,7 @@ The left **activity bar** switches pages:
 
 The bottom toolbar opens on a click. Open, Select, Transform, and Tools each stay closed until you click that button. Clicking another one closes the menu that was open. Click outside, press Escape, or scroll the toolbar to close it.
 
-**Open** loads a structure (PDB, mmCIF, Maestro `.mae` / `.maegz`, GROMACS `.gro`, MOL2, SDF/SD, or XYZ), a topology (PRMTOP, PARM7, PSF, TOP, or GROMACS `.tpr`) plus coordinates (including Amber `.inpcrd` / `.rst7` with a matching topology), a trajectory, a saved animation, or a saved view. A multi-CT Maestro file or a multi-molecule SDF opens an entry picker. Same-stem companions such as `name.gro` + `name.tpr` or `name.pdb` + `name.prmtop` are detected automatically; **Coordinates only** opens the coordinate file without that companion. The score column and the line under each loaded pose name the property (for example **MMGBSA ΔG bind**). Auto uses MMGBSA ΔG bind, then docking score, Glide gscore, Prime energy, or the first other real score; **Show score** in the picker (or **On structure rows** in the properties table) picks another property. The list-ordered toolbar button opens the full table. API: [`list_maestro_entries`](api/maestro.md#list_maestro_entries) and [`read_maestro_properties`](api/maestro.md#read_maestro_properties). **Clear scene** removes the structure and the representations. The four-letter box next to Open downloads an RCSB entry (PDB, or mmCIF when RCSB does not publish a PDB).
+**Open** loads a structure (PDB, mmCIF, Maestro `.mae` / `.maegz`, GROMACS `.gro`, MOL2, SDF/SD, or XYZ), a topology (PRMTOP, PARM7, PSF, TOP, or GROMACS `.tpr`) plus coordinates (including Amber `.inpcrd` / `.rst7` with a matching topology), a trajectory, a saved animation, or a saved view. The same files can be opened from the command line; see [Command line](#command-line). A multi-CT Maestro file or a multi-molecule SDF opens an entry picker. Same-stem companions such as `name.gro` + `name.tpr` or `name.pdb` + `name.prmtop` are detected automatically; **Coordinates only** opens the coordinate file without that companion. The score column and the line under each loaded pose name the property (for example **MMGBSA ΔG bind**). Auto uses MMGBSA ΔG bind, then docking score, Glide gscore, Prime energy, or the first other real score; **Show score** in the picker (or **On structure rows** in the properties table) picks another property. The list-ordered toolbar button opens the full table. API: [`list_maestro_entries`](api/maestro.md#list_maestro_entries) and [`read_maestro_properties`](api/maestro.md#read_maestro_properties). **Clear scene** removes the structure and the representations. The four-letter box next to Open downloads an RCSB entry (PDB, or mmCIF when RCSB does not publish a PDB).
 
 **Select** turns on interactive selection for the structure named on the button. The level is atom, residue, chain, or molecule. Hovering the structure highlights that group. A left click keeps the selection. **Custom (MDAnalysis…)** types a selection instead. **Exit edit mode** turns selection off.
 
@@ -31,7 +31,80 @@ The bottom toolbar opens on a click. Open, Select, Transform, and Tools each sta
 
 Orbit with the left mouse button. **Ctrl+scroll** zooms more slowly.
 
-The Representations dock adds a view of the loaded atoms. The styles are points, van der Waals, ball-and-stick, licorice, cartoon, and tube. Color, material, and the selection live on that card. The header shows how many atoms are selected. Hide a card, or delete it. A right-click on a representation can copy it onto another loaded structure.
+The Representations dock adds a view of the loaded atoms. The representations are points, van der Waals, ball-and-stick, licorice, cartoon, tube, surface, and skin. The arrow next to the representation name opens that list. Clicking the name moves to the next representation. Color, material, and the selection live on that card. **CPK+R** keeps the usual CPK colors and gives each residue's carbon its own color. The header shows how many atoms are selected. Hide a card, or delete it. A right-click on a representation can copy it onto another loaded structure.
+
+### Command line
+
+On Linux and WSL the launcher is `gatewizard-gui-linux`. On macOS, run the executable inside the installed app:
+
+```bash
+/Applications/gatewizard-gui-mac.app/Contents/MacOS/gatewizard-gui-mac protein.pdb
+/Applications/gatewizard-gui-mac.app/Contents/MacOS/gatewizard-gui-mac --help
+```
+
+Paths are read from the folder where you run the command. `--help` prints the options, and `--version` prints the version.
+
+```bash
+gatewizard-gui-linux protein.pdb
+gatewizard-gui-linux ligand.pdb receptor.pdb
+gatewizard-gui-linux 6rv2
+gatewizard-gui-linux system.prmtop run.dcd --stride 10
+gatewizard-gui-linux --top system.pdb --traj snap_001.pdb snap_002.pdb --first 0 --last 200 --stride 2
+gatewizard-gui-linux --traj-mols pose1.pdb pose2.pdb pose3.pdb
+gatewizard-gui-linux --models all nmr.pdb
+gatewizard-gui-linux ligand.pdb --top system.prmtop --traj run.dcd --stride 10
+gatewizard-gui-linux scene_view.json
+gatewizard-gui-linux --animation animation.json
+gatewizard-gui-linux --help
+```
+
+One coordinate file opens that structure. A same-stem topology such as `system.pdb` with `system.prmtop` is attached the same way as **Open**. Several coordinate files open as separate molecules. A four-letter name that is not a file is downloaded as a PDB ID.
+
+A topology plus one PDB or GRO opens those coordinates. A topology followed by a DCD, XTC, or another trajectory file opens one movie. A topology-only file followed by two or more PDB or GRO files also opens one movie. Two PDB files open as separate molecules. To play several PDBs as one trajectory, use `--traj-mols`. Each listed file is a frame. The first of those files is the topology unless `--top` is set.
+
+A `.json` file opens a saved view or a saved animation. GateWizard reads the file and restores its structures, representations, and camera. `--view` and `--animation` name the file when you want to be explicit. Load one view or animation at a time.
+
+| Option | What it does |
+|--------|----------------|
+| `--top PATH` | Topology for `--coord` or `--traj` |
+| `--coord PATH` | Coordinates that use `--top` |
+| `--traj PATH...` | Trajectory files, in order. The flag can be repeated |
+| `--stride N` | Keep every Nth frame, from 1 to 999. A stride written right after `--traj` applies to the files of that `--traj`. A stride written elsewhere applies to every trajectory file that does not already have its own stride |
+| `--first N` | First raw frame, counting from 0 |
+| `--last N` | Last raw frame, inclusive. The window is applied before the stride |
+| `--mol PATH...` | Load those files as separate molecules |
+| `--traj-mols PATH...` | Play those coordinate files as one trajectory |
+| `--models pick` | Show the entry picker for a multi-model PDB, a multi-molecule SDF, or a Maestro file. This is the default |
+| `--models all` | Load every entry as its own molecule |
+| `--models first` | Load only the first entry |
+| `--no-companion` | Open the coordinates without the same-stem topology |
+| `--view PATH` | Open a saved view |
+| `--animation PATH` | Open a saved animation |
+| `--replace` | Clear Visualize before loading |
+| `--help` | Print the options and exit |
+| `--version` | Print the version and exit |
+
+If GateWizard is already open, the same command loads the files in that window. An empty second launch brings the window forward. From a development checkout, pass the files after `--`:
+
+```bash
+npm run dev -- -- protein.pdb
+```
+
+### Styles
+
+**Styles** in the Representations panel rebuilds the representations of the active structure and sets the scene. Each style has a preview of chains A and B of 6RV2. **Original**, **Dark**, and **Light** set the preview background. The button on one preview shows that preview on a light or dark background. With several structures loaded, **Apply to all loaded structures** styles every structure. **Save current style…** keeps the representations and the scene on screen. Saved styles appear under **Custom styles**, where **Rename** and **Delete** are available. **Undo style** returns to the previous look. Saved views and animations keep the representations and materials that a style applied.
+
+**Classic** styles are Default, Glowing ligands, Goodsell, Skin, Residue skin, Glowing skin, Studio, and Membrane. Goodsell uses pastel chains, flat shading, and black outlines, including the outlines where neighboring atoms overlap.
+
+**Artistic** styles include Shiny backbone skin, Electron microscopy, Aurora, Royal gold, Sunset, Ice crystal, Neon night, Candy clay, Blueprint, Prism, Deep ocean, Molten lava, Pop art, Iridescent pearl, and Copper patina. Electron microscopy draws bright contours around the skin and colors the ligands by residue.
+
+**Studio materials** are Clear glass, Frosted glass, Soap bubble, Hologram, Liquid chrome, Royal velvet, Gummy jelly, Sculpted marble, and Soft glass. Soft glass draws rough glass tubes and colors the ions purple. The same finishes are on each representation card: Glass, Frosted glass, Chrome, Velvet, Jelly, Marble, Contour, Iridescent, and Hologram, along with Default, Shiny, Matte, Metallic, Plastic, Glowing, and Goodsell.
+
+**Large structures** are lighter looks for big systems: Large system overview, Large backbone skin, Large assembly, Constellation, Large system neon, Large electron microscopy, Large electron microscopy contours, and Large system glass.
+
+### Skin
+
+**Skin** draws a smooth molecular surface from Geogram, by Bruno Lévy and Matthieu Chavent. **Skin source** is **Heavy atoms** or **Backbone**. Backbone uses one atom per residue and is faster for a very large selection. **Shrink factor** runs from 0.1 to 0.9. Smooth keeps the skin loose; Tight pulls it onto the atoms. Saved views and animations keep these settings.
 
 **Save Image** writes the viewport as a PNG. The dialog sets the width, height, and quality. Quality 2× draws the picture larger and saves it at the size you set. A transparent PNG and a yellow crop overlay are available there.
 
@@ -39,7 +112,7 @@ The Representations dock adds a view of the loaded atoms. The styles are points,
 
 ### Trajectories
 
-**Open → Trajectory…** takes a topology plus one or more DCD, XTC, TRR, or NetCDF files. A companion `.prmtop` or `.psf` in the same folder is used when you open a structure that has one. Each file can keep every frame or a stride. Drag ⠿ to reorder files so they concatenate in the order you want.
+**Open → Trajectory…** takes a topology plus one or more DCD, XTC, TRR, or NetCDF files. A companion `.prmtop` or `.psf` in the same folder is used when you open a structure that has one. Each file can keep every frame or a stride. Drag ⠿ to reorder files so they concatenate in the order you want. The [command line](#command-line) can open the same movie, including `--stride`, `--first`, and `--last`.
 
 Play stays off until the frame cache is ready. The status line says Indexing, then Loading frames into RAM. The slider and the play button then move through the frames. **Traj-smooth** on a representation card follows the movie instead of jumping each frame. **Tools → Align / RMSD…** aligns that trajectory or reports the RMSD.
 

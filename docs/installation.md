@@ -98,7 +98,11 @@ Use **WSL 2** with **WSLg** (`wsl --version` lists WSLg). If the window reports 
 ```bash
 sudo apt install ./gatewizard-gui-*-linux-amd64.deb
 gatewizard-gui-linux
+gatewizard-gui-linux protein.pdb
+gatewizard-gui-linux system.prmtop run.dcd --stride 10
 ```
+
+`gatewizard-gui-linux --help` lists the file, trajectory, view, and animation options. A second launch loads the files in the window that is already open. The same options are described in the [User guide](user-guide.md#command-line).
 
 The installer checks Electron’s system libraries (including ALSA, `libasound.so.2`) and a C compiler (`cc`) before it unpacks. If anything is missing, the install stops and the console prints `sudo apt update` plus one `apt install` line. Run those commands, then install the `.deb` again. The same check runs when you start `gatewizard-gui-linux`.
 
@@ -107,9 +111,10 @@ The installer checks Electron’s system libraries (including ALSA, `libasound.s
 ```bash
 chmod +x gatewizard-gui-*-linux-x86_64.AppImage
 ./gatewizard-gui-*-linux-x86_64.AppImage
+./gatewizard-gui-*-linux-x86_64.AppImage protein.pdb
 ```
 
-AppImage does not install `.deb` dependencies. On a fresh Ubuntu / WSL box, install ALSA first if the launcher reports `libasound.so.2`:
+The AppImage accepts the same files and options as `gatewizard-gui-linux`. AppImage does not install `.deb` dependencies. On a fresh Ubuntu / WSL box, install ALSA first if the launcher reports `libasound.so.2`:
 
 ```bash
 sudo apt update
@@ -153,6 +158,14 @@ GateWizard releases from GitHub are not Apple-notarized yet. macOS may block the
 3. Drag `gatewizard-gui-mac.app` into **Applications**.
 4. Eject the disk image.
 5. Open **Applications** and launch **gatewizard-gui-mac** (do not run the app from inside the `.dmg`).
+
+The same command-line options work on macOS. From Terminal, pass the files to the executable inside the app:
+
+```bash
+/Applications/gatewizard-gui-mac.app/Contents/MacOS/gatewizard-gui-mac protein.pdb
+```
+
+See [User guide → Command line](user-guide.md#command-line).
 
 If macOS says it cannot verify the app:
 
