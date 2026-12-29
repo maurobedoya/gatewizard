@@ -522,4 +522,4 @@ A: No. EULA / Terms-of-Service lines in the log are not interactive prompts (`-y
 A: DCD, XTC, TRR, NetCDF, and others via MDAnalysis.
 
 **Q: How do I cite GateWizard?**
-A: Software DOI [https://doi.org/10.5281/zenodo.18264074](https://doi.org/10.5281/zenodo.18264074). Publication to be added.
+A: Cite the software DOI [https://doi.org/10.5281/zenodo.18264074](https://doi.org/10.5281/zenodo.18264074) and the paper: González-Villagra, C.; Adasme-Carreño, F.; González-Reyes, M. F.; Riedelsberger, J.; Bedoya, M. GateWizard: An Open-Source Application for Automated Preparation and Analysis of Membrane Protein Molecular Dynamics Simulations. *J. Chem. Inf. Model.* **2026**. [https://doi.org/10.1021/acs.jcim.6c03857](https://doi.org/10.1021/acs.jcim.6c03857).

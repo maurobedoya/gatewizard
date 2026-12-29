@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: If you use GateWizard, please cite the paper and the software.
+title: GateWizard
+authors:
+  - family-names: González-Villagra
+    given-names: Constanza
+  - family-names: Adasme-Carreño
+    given-names: Francisco
+  - family-names: González-Reyes
+    given-names: Mauricio F.
+  - family-names: Riedelsberger
+    given-names: Janin
+  - family-names: Bedoya
+    given-names: Mauricio
+doi: 10.5281/zenodo.18264074
+url: https://github.com/maurobedoya/gatewizard
+preferred-citation:
+  type: article
+  title: "GateWizard: An Open-Source Application for Automated Preparation and Analysis of Membrane Protein Molecular Dynamics Simulations"
+  authors:
+    - family-names: González-Villagra
+      given-names: Constanza
+    - family-names: Adasme-Carreño
+      given-names: Francisco
+    - family-names: González-Reyes
+      given-names: Mauricio F.
+    - family-names: Riedelsberger
+      given-names: Janin
+    - family-names: Bedoya
+      given-names: Mauricio
+  journal: Journal of Chemical Information and Modeling
+  year: 2026
+  doi: 10.1021/acs.jcim.6c03857
+  url: https://doi.org/10.1021/acs.jcim.6c03857
