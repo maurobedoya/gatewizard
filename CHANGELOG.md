@@ -7,9 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.58] - 2026-12-28
+
 ### Fixed
 
 - **Packmol hydration TIP3P template:** `MANIFEST.in` no longer `global-exclude`s every `*.pdb`, which had stripped `gatewizard/resources/water/TIP3P.pdb` from PyPI wheels (including 1.0.57). Visualize → Hydrate then failed with `TIP3P template not found` even when the API version was current. The water template is packaged again; resolver also checks `importlib.resources` and `sys.prefix` AmberTools paths.
+
+### Changed
+
+- **Update manifest:** `releases/gui-versions.json` advertises API **1.0.58** and GUI **1.0.17**. The desktop app requires this API.
+- **User guide:** the command line opens structures, trajectories, saved views, and saved animations. Styles and the Skin representation are described with the other visualization controls.
+- **User guide:** the Builder lipid picker names Amber and PACKMOL-Memgen parameter sources. The **Amber** column marks lipids whose parameters ship with the Amber lipid force field.
+- **Documentation PDF:** the manual cover shows API **1.0.58** and GUI **1.0.17**.
 
 ## [1.0.57] - 2026-10-30
 

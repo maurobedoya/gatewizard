@@ -5,7 +5,7 @@
 Gatewizard - A tool for membrane protein preparation and analysis.
 """
 
-__version__ = "1.0.57"
+__version__ = "1.0.58"
 __author__ = "Constanza González, Mauricio Bedoya"
 __email__ = ""
 __license__ = "MIT"
